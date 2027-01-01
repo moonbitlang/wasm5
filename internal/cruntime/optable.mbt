@@ -874,7 +874,8 @@ extern "C" fn c_wasi_has_exited() -> Int32 = "wasi_has_exited"
 ///|
 /// Add a preopened file to the WASI environment.
 /// Returns the WASI fd number (3+) or -1 on error.
-extern "C" fn c_wasi_add_preopen_file(host_fd : Int32) -> Int32 = "wasi_add_preopen_file_ffi"
+#borrow(host_fd)
+extern "C" fn c_wasi_add_preopen_file(host_fd : @types.Fd) -> Int32 = "wasi_add_preopen_file_ffi"
 
 ///|
 /// Reset preopens to just stdin/stdout/stderr.

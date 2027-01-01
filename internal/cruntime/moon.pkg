@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/async/types",
   "moonbitlang/core/debug",
   "moonbitlang/wasm5/internal/core",
   "moonbitlang/wasm5/internal/compile",

@@ -2,7 +2,7 @@
 async test "runtime parse imported wasm file with host side effects" {
   let file = @fs.open("test/simple/import_side_effect.wasm", mode=ReadOnly)
   defer file.close()
-  let bytes = file.read_all().binary()
+  let bytes = file.read_all()
   let module_ = @parse.parse(bytes)
   let resolver = @runtime.Imports::new()
   let calls : Array[UInt32] = []

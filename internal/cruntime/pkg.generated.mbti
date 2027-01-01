@@ -1,7 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/wasm5/internal/cruntime"
 
 import {
+  "moonbitlang/core/async/types",
   "moonbitlang/core/debug",
   "moonbitlang/wasm5/internal/core",
   "moonbitlang/wasm5/internal/runtime",
@@ -16,7 +17,7 @@ pub fn init_wasi() -> Unit
 
 pub fn transform_to_c_runtime(Array[Int64]) -> FixedArray[UInt64]
 
-pub fn wasi_add_preopen_file(Int32) -> Int32
+pub fn wasi_add_preopen_file(@types.Fd) -> Int32
 
 pub fn wasi_exit_code() -> Int32
 
@@ -83,14 +84,16 @@ pub struct CompiledModule {
   exports : Map[String, Int32]
 }
 
+#derive(@debug.Debug)
 pub(all) struct ResolvedImport {
   target_context_ptr : Int64
   target_func_idx : Int32
   num_params : Int32
   num_results : Int32
-} derive(@debug.Debug)
+}
 pub fn ResolvedImport::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum TrapCode {
   None
   Unreachable
@@ -112,7 +115,7 @@ pub enum TrapCode {
   NullI31Reference
   CastFailure
   NullStructReference
-} derive(Eq, @debug.Debug)
+}
 pub fn TrapCode::equal(Self, Self) -> Bool
 pub fn TrapCode::not_equal(Self, Self) -> Bool
 pub fn TrapCode::to_repr(Self) -> @debug.Repr
