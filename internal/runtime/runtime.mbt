@@ -5,6 +5,7 @@ pub type Value = @core.Value
 
 ///|
 /// Instance error types
+#derive(Debug)
 pub suberror RuntimeError {
   DivisionByZero
   IntegerOverflow
@@ -16,7 +17,7 @@ pub suberror RuntimeError {
   FunctionNotCompiled(String) // Function not compiled
   UnsupportedInitExpression(String) // Unsupported init expression
   StackOverflow // Stack capacity exceeded
-} derive(Debug)
+}
 
 ///|
 pub impl Show for RuntimeError with fn output(self, logger) {

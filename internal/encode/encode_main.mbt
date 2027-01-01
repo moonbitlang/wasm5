@@ -1,7 +1,8 @@
 ///|
+#derive(Debug)
 pub suberror EncodeError {
   Unsupported(String)
-} derive(Debug)
+}
 
 ///|
 pub impl Show for EncodeError with fn output(self, logger) {
@@ -1486,7 +1487,7 @@ fn encode_instr(instr : @core.Instr) -> Array[Byte] raise EncodeError {
       target_type,
       target_nullable,
       source_type,
-      source_nullable
+      source_nullable,
     ) => {
       payload.push(0xFBU.to_byte())
       append_bytes(payload, encode_u32_leb128(0x19U))

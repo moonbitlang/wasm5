@@ -411,7 +411,7 @@ fn validate_instruction_gc(
       target_type,
       target_nullable,
       source_type,
-      source_nullable
+      source_nullable,
     ) => {
       let source_val = heap_type_valtype(source_type, source_nullable)
       let target_val = heap_type_valtype(target_type, target_nullable)
