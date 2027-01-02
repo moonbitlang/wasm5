@@ -1074,7 +1074,7 @@ fn compile_instr(
       target_ref,
       target_nullable,
       _source_ref,
-      _source_nullable
+      _source_nullable,
     ) => {
       let label_int = label.reinterpret_as_int()
       let (target_pc, result_slots, target_sp) = ctx.get_branch_target(

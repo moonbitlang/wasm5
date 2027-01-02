@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/wasm5/test"
 
 import {
@@ -13,7 +13,8 @@ pub async fn process_wast_file_cruntime(String, String) -> (Array[TestFailure], 
 // Errors
 
 // Types and methods
-type ExpectedValue derive(@debug.Debug)
+#derive(@debug.Debug)
+type ExpectedValue
 pub fn ExpectedValue::to_repr(Self) -> @debug.Repr
 
 pub(all) enum RuntimeType {

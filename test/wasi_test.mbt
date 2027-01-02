@@ -33,16 +33,13 @@ async fn compile_wasi_wat(wat_path : String) -> Bytes raise Error {
   let wasm_path = base + ".wasm"
 
   // Run wasm-tools wat2wasm
-  let exit_code = @process.run("wasm-tools", [
-    "parse", wat_path, "-o", wasm_path,
-  ])
-  if exit_code != 0 {
+  let res = @process.run("wasm-tools", ["parse", wat_path, "-o", wasm_path])
+  if res.exit_code != 0 {
     raise WasiTestError("Failed to compile WAT file: \{wat_path}")
   }
 
   // Read the compiled WASM
-  let data = @fs.read_file(wasm_path)
-  let wasm = data.binary()
+  let wasm = @fs.read_binary(wasm_path)
 
   // Clean up the WASM file
   @fs.remove(wasm_path)
@@ -60,7 +57,7 @@ async fn run_wasi_with_preopen(
 
   // Write initial content to temp file
   if initial_content.length() > 0 {
-    @fs.write_file(
+    @fs.write_text(
       temp_path,
       initial_content,
       create_mode=CreateOrTruncate,
@@ -105,8 +102,8 @@ async fn run_wasi_with_preopen(
   @wasm5_cruntime.wasi_reset_preopens()
 
   // Read file contents
-  let data = @fs.read_file(temp_path)
-  let content = data.text() catch { _ => wasi_bytes_to_string(data.binary()) }
+  let data = @fs.read_binary(temp_path)
+  let content = @utf8.decode(data) catch { _ => wasi_bytes_to_string(data) }
 
   // Clean up temp file
   @fs.remove(temp_path)
@@ -128,7 +125,7 @@ async fn run_wasi_with_preopen_dir(
 
   // Write initial content to temp file
   if initial_content.length() > 0 {
-    @fs.write_file(
+    @fs.write_text(
       temp_path,
       initial_content,
       create_mode=CreateOrTruncate,
@@ -152,7 +149,7 @@ async fn run_wasi_with_preopen_dir(
     preopen_file.close()
     preopen_dir.close()
     @fs.remove(temp_path)
-    @fs.rmdir(temp_dir, recursive=true)
+    @fs.remove(temp_dir, recursive=true)
     raise WasiTestError("Failed to add preopen file")
   }
   let wasi_fd_dir = @wasm5_cruntime.wasi_add_preopen_file(dir_fd)
@@ -160,7 +157,7 @@ async fn run_wasi_with_preopen_dir(
     preopen_file.close()
     preopen_dir.close()
     @fs.remove(temp_path)
-    @fs.rmdir(temp_dir, recursive=true)
+    @fs.remove(temp_dir, recursive=true)
     raise WasiTestError("Failed to add preopen dir")
   }
 
@@ -185,12 +182,12 @@ async fn run_wasi_with_preopen_dir(
   @wasm5_cruntime.wasi_reset_preopens()
 
   // Read file contents
-  let data = @fs.read_file(temp_path)
-  let content = data.text() catch { _ => wasi_bytes_to_string(data.binary()) }
+  let data = @fs.read_binary(temp_path)
+  let content = @utf8.decode(data) catch { _ => wasi_bytes_to_string(data) }
 
   // Clean up temp file/dir
   @fs.remove(temp_path)
-  @fs.rmdir(temp_dir, recursive=true)
+  @fs.remove(temp_dir, recursive=true)
   (content, exit_code)
 }
 

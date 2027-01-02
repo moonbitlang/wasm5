@@ -1,10 +1,11 @@
 ///|
 /// Control frame kind for tracking nested control structures
+#derive(Eq)
 priv enum ControlKind {
   Block
   Loop
   If
-} derive(Eq)
+}
 
 ///|
 /// Control frame for tracking nested blocks during compilation

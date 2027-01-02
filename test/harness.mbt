@@ -193,7 +193,7 @@ fn collect_output(ctx : TestContext) -> Unit {
 async fn parse_and_compile(ctx : TestContext, file_name : String) -> &Executor {
   let file = @fs.open(ctx.dir + file_name, mode=ReadOnly)
   defer file.close()
-  let content = file.read_all().binary()
+  let content = file.read_all()
   let module_ = @wasm5_parse.parse(content)
   match ctx.runtime_type {
     MoonBit => {
@@ -851,6 +851,7 @@ priv suberror TestUnsupported {
 
 ///|
 /// Special expected value that represents "any NaN" or type-only checks
+#derive(Debug)
 enum ExpectedValue {
   Exact(@wasm5_runtime.Value)
   AnyF32Nan // nan:arithmetic for f32 - any NaN value is acceptable
@@ -868,7 +869,7 @@ enum ExpectedValue {
   // nullexternref) are represented identically as Ref(None). The type
   // distinction only exists during validation, not at runtime.
   AnyRefNull // any null reference
-} derive(Debug)
+}
 
 ///|
 /// Parse i32 value string, handling both signed and unsigned representations
@@ -1822,7 +1823,7 @@ async fn process_meta(
 ) -> (Int32, Array[String]) {
   let file = @fs.open(dir + json_file, mode=ReadOnly)
   defer file.close()
-  let meta = file.read_all().json()
+  let meta = @json.parse(file.text.read_all())
   match meta {
     { "commands": Array(commands), .. } => {
       let registry = ModuleRegistry::new()
@@ -1875,7 +1876,7 @@ pub async fn process_wast_file(
   let _ = @fs.mkdir(target_dir, permission=0o755) catch { _ => () }
   // execute: wasm-tools wast2json xxx.wast -o xxx/xxx.json --wasm-dir xxx/
   let test_result : Array[TestFailure] = []
-  let exit_code = @process.run("wasm-tools", [
+  let res = @process.run("wasm-tools", [
     "wast2json",
     wast_dir + wast_file,
     "-o",
@@ -1883,7 +1884,7 @@ pub async fn process_wast_file(
     "--wasm-dir",
     target_dir,
   ])
-  if exit_code != 0 {
+  if res.exit_code != 0 {
     // wast2json failed - record as test failure and skip this file
     test_result.push({
       line: -1,
@@ -1892,7 +1893,7 @@ pub async fn process_wast_file(
       source_file: wast_file,
     })
     if @fs.exists(target_dir) {
-      @fs.rmdir(target_dir, recursive=true)
+      @fs.remove(target_dir, recursive=true)
     }
     return (test_result, 0, [])
   }
@@ -1903,7 +1904,7 @@ pub async fn process_wast_file(
     wast_file,
     runtime_type~,
   )
-  @fs.rmdir(target_dir, recursive=true)
+  @fs.remove(target_dir, recursive=true)
   (test_result, skipped, output_lines)
 }
 

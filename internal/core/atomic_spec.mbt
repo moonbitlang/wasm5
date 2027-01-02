@@ -1,9 +1,10 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum AtomicImmKind {
   None
   MemArg
   Fence
-} derive(Debug, Eq)
+}
 
 ///|
 pub(all) struct AtomicSpec {
@@ -13,6 +14,7 @@ pub(all) struct AtomicSpec {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum AtomicStackEffect {
   Fence
   Notify
@@ -22,7 +24,7 @@ pub(all) enum AtomicStackEffect {
   Store(ValType, Int32)
   Rmw(ValType, Int32)
   Cmpxchg(ValType, Int32)
-} derive(Debug)
+}
 
 ///|
 let atomic_specs : Array[AtomicSpec] = [

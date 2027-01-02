@@ -15,10 +15,10 @@ async test {
   let files = collect_wasm_files("smith")
   for file in files {
     let path = @path.Path("smith").join(file).to_string()
-    @stdio.stdout.write("Testing parse of file: \{path}\n")
+    @stdio.stdout.text.write("Testing parse of file: \{path}\n")
     let file = @fs.open(path, mode=ReadOnly)
     defer file.close()
-    let bytes = file.read_all().binary()
+    let bytes = file.read_all()
     // Use parse_novalidate for fuzzing - fuzz-generated files may not pass validation
     let _ = @parse.parse_novalidate(bytes)
 

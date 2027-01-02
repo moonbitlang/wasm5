@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub(all) enum SimdImmKind {
   None
   MemArg
@@ -6,7 +7,7 @@ pub(all) enum SimdImmKind {
   MemArgLane
   Shuffle
   V128Const
-} derive(Debug, Eq)
+}
 
 ///|
 pub(all) struct SimdSpec {
@@ -16,6 +17,7 @@ pub(all) struct SimdSpec {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum SimdStackEffect {
   Const
   Load
@@ -30,7 +32,7 @@ pub(all) enum SimdStackEffect {
   Splat(ValType)
   Extract(ValType)
   Replace(ValType)
-} derive(Debug)
+}
 
 ///|
 let simd_specs : Array[SimdSpec] = [

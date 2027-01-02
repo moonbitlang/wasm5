@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/wasm5/internal/runtime"
 
 import {
@@ -12,6 +12,7 @@ pub fn clear_spectest_output() -> Unit
 pub fn get_spectest_output() -> Array[String]
 
 // Errors
+#derive(@debug.Debug)
 pub suberror RuntimeError {
   DivisionByZero
   IntegerOverflow
@@ -23,7 +24,7 @@ pub suberror RuntimeError {
   FunctionNotCompiled(String)
   UnsupportedInitExpression(String)
   StackOverflow
-} derive(@debug.Debug)
+}
 pub fn RuntimeError::from_detail(String) -> Self
 pub fn RuntimeError::output(Self, &Logger) -> Unit
 pub fn RuntimeError::to_repr(Self) -> @debug.Repr
@@ -147,7 +148,8 @@ pub struct RuntimeContext {
 pub fn RuntimeContext::clear_output(Self) -> Unit
 pub fn RuntimeContext::get_output(Self) -> Array[String]
 
-type RuntimeStatus derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type RuntimeStatus
 pub fn RuntimeStatus::equal(Self, Self) -> Bool
 pub fn RuntimeStatus::not_equal(Self, Self) -> Bool
 pub fn RuntimeStatus::to_repr(Self) -> @debug.Repr

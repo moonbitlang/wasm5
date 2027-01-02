@@ -2,6 +2,7 @@
 /// Universal opcode tags for the compiled IR.
 /// These are stored as Int64 in the code array and can be transformed
 /// to function pointers for the C runtime.
+#derive(Eq, Debug)
 pub(all) enum OpTag {
   // ============================================================
   // Control flow (0-19)
@@ -335,7 +336,7 @@ pub(all) enum OpTag {
   ReturnCallImport // 239
   ReturnCallIndirect // 240
   ReturnCallRef // 241
-} derive(Eq, Debug)
+}
 
 ///|
 /// Convert OpTag to Int64 for storage in the code array.

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/wasm5/internal/core"
 
 import {
@@ -53,33 +53,37 @@ pub fn simd_stack_effect(Bytes) -> SimdStackEffect
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct ArrayType {
   element : FieldType
-} derive(Eq, @debug.Debug)
+}
 pub fn ArrayType::equal(Self, Self) -> Bool
 pub fn ArrayType::not_equal(Self, Self) -> Bool
 pub fn ArrayType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum AtomicImmKind {
   None
   MemArg
   Fence
-} derive(Eq, @debug.Debug)
+}
 pub fn AtomicImmKind::equal(Self, Self) -> Bool
 pub fn AtomicImmKind::not_equal(Self, Self) -> Bool
 pub fn AtomicImmKind::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum AtomicImmediate {
   None
   MemArg(UInt32, UInt32, UInt32)
   Fence(UInt32)
-} derive(@debug.Debug)
+}
 pub fn AtomicImmediate::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct AtomicInstr {
   opcode : UInt32
   imm : AtomicImmediate
-} derive(@debug.Debug)
+}
 pub fn AtomicInstr::to_repr(Self) -> @debug.Repr
 
 pub(all) struct AtomicSpec {
@@ -88,6 +92,7 @@ pub(all) struct AtomicSpec {
   imm : AtomicImmKind
 }
 
+#derive(@debug.Debug)
 pub(all) enum AtomicStackEffect {
   Fence
   Notify
@@ -97,22 +102,24 @@ pub(all) enum AtomicStackEffect {
   Store(ValType, Int32)
   Rmw(ValType, Int32)
   Cmpxchg(ValType, Int32)
-} derive(@debug.Debug)
+}
 pub fn AtomicStackEffect::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum BlockType {
   Empty
   Value(ValType)
   TypeIndex(Int32)
-} derive(@debug.Debug)
+}
 pub fn BlockType::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum CatchClause {
   Catch(UInt32, UInt32)
   CatchRef(UInt32, UInt32)
   CatchAll(UInt32)
   CatchAllRef(UInt32)
-} derive(@debug.Debug)
+}
 pub fn CatchClause::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Code {
@@ -134,21 +141,23 @@ pub(all) struct CompiledModule {
 }
 pub fn CompiledModule::new() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CustomPlacement {
   Start
   Before(SectionId)
   After(SectionId)
   End
-} derive(Eq, @debug.Debug)
+}
 pub fn CustomPlacement::equal(Self, Self) -> Bool
 pub fn CustomPlacement::not_equal(Self, Self) -> Bool
 pub fn CustomPlacement::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CustomSection {
   name : Bytes
   data : Bytes
   placement : CustomPlacement
-} derive(Eq, @debug.Debug)
+}
 pub fn CustomSection::equal(Self, Self) -> Bool
 pub fn CustomSection::not_equal(Self, Self) -> Bool
 pub fn CustomSection::to_repr(Self) -> @debug.Repr
@@ -188,18 +197,20 @@ pub(all) struct Expr {
   instrs : Array[Instr]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FieldType {
   storage : StorageType
   mutable : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn FieldType::equal(Self, Self) -> Bool
 pub fn FieldType::not_equal(Self, Self) -> Bool
 pub fn FieldType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FuncType {
   params : Array[ValType]
   results : Array[ValType]
-} derive(Eq, @debug.Debug)
+}
 pub fn FuncType::equal(Self, Self) -> Bool
 pub fn FuncType::not_equal(Self, Self) -> Bool
 pub fn FuncType::to_repr(Self) -> @debug.Repr
@@ -236,6 +247,7 @@ pub(all) enum ImportDesc {
   Tag(UInt32)
 }
 
+#derive(@debug.Debug)
 pub(all) enum Instr {
   Unreachable
   Nop
@@ -478,7 +490,7 @@ pub(all) enum Instr {
   I64TruncSatF32U
   I64TruncSatF64S
   I64TruncSatF64U
-} derive(@debug.Debug)
+}
 pub fn Instr::output(Self, &Logger) -> Unit
 pub fn Instr::to_repr(Self) -> @debug.Repr
 pub fn Instr::to_string(Self) -> String
@@ -512,6 +524,7 @@ pub(all) struct Module {
   codes : Array[Code]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OpTag {
   Unreachable
   Nop
@@ -754,13 +767,14 @@ pub(all) enum OpTag {
   ReturnCallImport
   ReturnCallIndirect
   ReturnCallRef
-} derive(Eq, @debug.Debug)
+}
 pub fn OpTag::equal(Self, Self) -> Bool
 pub fn OpTag::from_int64(Int64) -> Self?
 pub fn OpTag::not_equal(Self, Self) -> Bool
 pub fn OpTag::to_int64(Self) -> Int64
 pub fn OpTag::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RefType {
   Func
   Extern
@@ -775,7 +789,7 @@ pub(all) enum RefType {
   NoExtern
   NoExn
   TypeIndex(Int32)
-} derive(Eq, @debug.Debug)
+}
 pub fn RefType::equal(Self, Self) -> Bool
 pub fn RefType::not_equal(Self, Self) -> Bool
 pub fn RefType::output(Self, &Logger) -> Unit
@@ -783,6 +797,7 @@ pub fn RefType::to_repr(Self) -> @debug.Repr
 pub fn RefType::to_string(Self) -> String
 pub impl Show for RefType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SectionId {
   Type
   Import
@@ -797,11 +812,12 @@ pub(all) enum SectionId {
   DataCount
   Code
   Data
-} derive(Eq, @debug.Debug)
+}
 pub fn SectionId::equal(Self, Self) -> Bool
 pub fn SectionId::not_equal(Self, Self) -> Bool
 pub fn SectionId::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum SimdImmKind {
   None
   MemArg
@@ -809,11 +825,12 @@ pub(all) enum SimdImmKind {
   MemArgLane
   Shuffle
   V128Const
-} derive(Eq, @debug.Debug)
+}
 pub fn SimdImmKind::equal(Self, Self) -> Bool
 pub fn SimdImmKind::not_equal(Self, Self) -> Bool
 pub fn SimdImmKind::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) enum SimdImmediate {
   None
   MemArg(UInt32, UInt32, UInt32)
@@ -821,13 +838,14 @@ pub(all) enum SimdImmediate {
   MemArgLane(UInt32, UInt32, UInt32, UInt32)
   Shuffle(Array[Byte])
   V128Const(Array[Byte])
-} derive(@debug.Debug)
+}
 pub fn SimdImmediate::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub(all) struct SimdInstr {
   opcode : UInt32
   imm : SimdImmediate
-} derive(@debug.Debug)
+}
 pub fn SimdInstr::to_repr(Self) -> @debug.Repr
 
 pub(all) struct SimdSpec {
@@ -836,6 +854,7 @@ pub(all) struct SimdSpec {
   imm : SimdImmKind
 }
 
+#derive(@debug.Debug)
 pub(all) enum SimdStackEffect {
   Const
   Load
@@ -850,30 +869,33 @@ pub(all) enum SimdStackEffect {
   Splat(ValType)
   Extract(ValType)
   Replace(ValType)
-} derive(@debug.Debug)
+}
 pub fn SimdStackEffect::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum StorageType {
   Val(ValType)
   I8
   I16
-} derive(Eq, @debug.Debug)
+}
 pub fn StorageType::equal(Self, Self) -> Bool
 pub fn StorageType::not_equal(Self, Self) -> Bool
 pub fn StorageType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct StructType {
   fields : Array[FieldType]
-} derive(Eq, @debug.Debug)
+}
 pub fn StructType::equal(Self, Self) -> Bool
 pub fn StructType::not_equal(Self, Self) -> Bool
 pub fn StructType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SubTypeDef {
   type_idx : UInt32
   supertypes : Array[UInt32]
   is_final : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn SubTypeDef::equal(Self, Self) -> Bool
 pub fn SubTypeDef::not_equal(Self, Self) -> Bool
 pub fn SubTypeDef::to_repr(Self) -> @debug.Repr
@@ -890,23 +912,26 @@ pub(all) struct Tag {
   type_idx : UInt32
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum TypeDef {
   Func(FuncType)
   Struct(StructType)
   Array(ArrayType)
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeDef::equal(Self, Self) -> Bool
 pub fn TypeDef::not_equal(Self, Self) -> Bool
 pub fn TypeDef::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TypeGroup {
   subtypes : Array[SubTypeDef]
   explicit : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeGroup::equal(Self, Self) -> Bool
 pub fn TypeGroup::not_equal(Self, Self) -> Bool
 pub fn TypeGroup::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ValType {
   I32
   I64
@@ -926,7 +951,7 @@ pub(all) enum ValType {
   StructRef
   ArrayRef
   Ref(RefType, Bool)
-} derive(Eq, @debug.Debug)
+}
 pub fn ValType::equal(Self, Self) -> Bool
 pub fn ValType::is_defaultable(Self) -> Bool
 pub fn ValType::is_ref_type(Self) -> Bool
@@ -937,6 +962,7 @@ pub fn ValType::to_repr(Self) -> @debug.Repr
 pub fn ValType::to_string(Self) -> String
 pub impl Show for ValType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Value {
   I32(UInt32)
   I64(UInt64)
@@ -945,7 +971,7 @@ pub(all) enum Value {
   Ref(Int32?)
   Funcref(Int32?)
   Externref(Int32?)
-} derive(Eq, @debug.Debug)
+}
 pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::not_equal(Self, Self) -> Bool
 pub fn Value::output(Self, &Logger) -> Unit

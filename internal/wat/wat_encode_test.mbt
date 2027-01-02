@@ -6,8 +6,8 @@ async fn ensure_dir(path : String) -> Unit {
 ///|
 /// Keep child-process output away from the Moon test driver's JSON stream.
 async fn run_wasm_tools(args : ArrayView[String]) -> Int32 {
-  let (exit_code, _, _) = @process.collect_output("wasm-tools", args)
-  exit_code
+  let res = @process.run("wasm-tools", args, stdout=Discard, stderr=Discard)
+  res.exit_code
 }
 
 ///|
@@ -73,7 +73,7 @@ async fn assert_wat_matches(name : String, wat : String) -> Unit {
   let ref_stripped_path = dir + "ref_stripped.wasm"
   let wat_file = @fs.create(wat_path, permission=0o644)
   defer wat_file.close()
-  wat_file.write(wat)
+  wat_file.text.write(wat)
   let ours = @wat.wat_to_wasm(wat)
   let ours_file = @fs.create(ours_path, permission=0o644)
   defer ours_file.close()
@@ -90,10 +90,10 @@ async fn assert_wat_matches(name : String, wat : String) -> Unit {
   assert_eq(strip_code, 0)
   let ours_stripped_file = @fs.open(ours_stripped_path, mode=ReadOnly)
   defer ours_stripped_file.close()
-  let ours_bytes = ours_stripped_file.read_all().binary()
+  let ours_bytes = ours_stripped_file.read_all()
   let ref_file = @fs.open(ref_stripped_path, mode=ReadOnly)
   defer ref_file.close()
-  let ref_bytes = ref_file.read_all().binary()
+  let ref_bytes = ref_file.read_all()
   assert_eq(ours_bytes, ref_bytes)
 }
 
@@ -111,7 +111,7 @@ async fn assert_wat_matches_custom(name : String, wat : String) -> Unit {
   let ref_stripped_path = dir + "ref_stripped.wasm"
   let wat_file = @fs.create(wat_path, permission=0o644)
   defer wat_file.close()
-  wat_file.write(wat)
+  wat_file.text.write(wat)
   let ours = @wat.wat_to_wasm(wat)
   let ours_file = @fs.create(ours_path, permission=0o644)
   defer ours_file.close()
@@ -128,10 +128,10 @@ async fn assert_wat_matches_custom(name : String, wat : String) -> Unit {
   assert_eq(strip_code, 0)
   let ours_stripped_file = @fs.open(ours_stripped_path, mode=ReadOnly)
   defer ours_stripped_file.close()
-  let ours_bytes = ours_stripped_file.read_all().binary()
+  let ours_bytes = ours_stripped_file.read_all()
   let ref_file = @fs.open(ref_stripped_path, mode=ReadOnly)
   defer ref_file.close()
-  let ref_bytes = ref_file.read_all().binary()
+  let ref_bytes = ref_file.read_all()
   assert_eq(ours_bytes, ref_bytes)
 }
 
@@ -147,7 +147,7 @@ async fn assert_wat_matches_with_names(name : String, wat : String) -> Unit {
   let ref_path = dir + "ref.wasm"
   let wat_file = @fs.create(wat_path, permission=0o644)
   defer wat_file.close()
-  wat_file.write(wat)
+  wat_file.text.write(wat)
   let ours = @wat.wat_to_wasm(wat)
   let ours_file = @fs.create(ours_path, permission=0o644)
   defer ours_file.close()
@@ -156,7 +156,7 @@ async fn assert_wat_matches_with_names(name : String, wat : String) -> Unit {
   assert_eq(exit_code, 0)
   let ref_file = @fs.open(ref_path, mode=ReadOnly)
   defer ref_file.close()
-  let ref_bytes = ref_file.read_all().binary()
+  let ref_bytes = ref_file.read_all()
   assert_eq(ours, ref_bytes)
 }
 
@@ -178,7 +178,7 @@ async fn assert_wasm_matches_wat(
   let ref_stripped_path = dir + "ref_stripped.wasm"
   let wat_file = @fs.create(wat_path, permission=0o644)
   defer wat_file.close()
-  wat_file.write(wat)
+  wat_file.text.write(wat)
   let ours_file = @fs.create(ours_path, permission=0o644)
   defer ours_file.close()
   ours_file.write(wasm)
@@ -194,10 +194,10 @@ async fn assert_wasm_matches_wat(
   assert_eq(strip_code, 0)
   let ours_stripped_file = @fs.open(ours_stripped_path, mode=ReadOnly)
   defer ours_stripped_file.close()
-  let ours_bytes = ours_stripped_file.read_all().binary()
+  let ours_bytes = ours_stripped_file.read_all()
   let ref_file = @fs.open(ref_stripped_path, mode=ReadOnly)
   defer ref_file.close()
-  let ref_bytes = ref_file.read_all().binary()
+  let ref_bytes = ref_file.read_all()
   assert_eq(ours_bytes, ref_bytes)
 }
 

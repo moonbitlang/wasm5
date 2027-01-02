@@ -1,6 +1,7 @@
 ///|
 /// Trap codes returned by the C runtime.
 /// Values must match the C side definitions in op.c.
+#derive(Eq, Debug)
 pub enum TrapCode {
   None = 0
   Unreachable = 1
@@ -22,11 +23,12 @@ pub enum TrapCode {
   NullI31Reference = 17 // "null i31 reference"
   CastFailure = 18 // "cast failure"
   NullStructReference = 19 // "null structure reference"
-} derive(Eq, Debug)
+}
 
 ///|
 /// Information about a resolved import for cross-module calls.
 /// Used when compiling a module that imports from a registered module.
+#derive(Debug)
 pub(all) struct ResolvedImport {
   /// Pointer to the target CRuntime's context (as Int64)
   target_context_ptr : Int64
@@ -36,7 +38,7 @@ pub(all) struct ResolvedImport {
   num_params : Int32
   /// Number of results the function returns
   num_results : Int32
-} derive(Debug)
+}
 
 ///|
 /// Compiled module ready for C runtime execution.

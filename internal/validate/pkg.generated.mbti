@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitlang/wasm5/internal/validate"
 
 import {
@@ -10,6 +10,7 @@ import {
 pub fn validate_module(@core.Module) -> Unit raise ValidationError
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror ValidationError {
   TypeMismatch(String)
   InvalidFunctionIndex(Int32)
@@ -41,7 +42,7 @@ pub(all) suberror ValidationError {
   InvalidElemIndex(Int32)
   UnknownDataSegment(Int32)
   InvalidSubtype(String)
-} derive(@debug.Debug)
+}
 pub fn ValidationError::output(Self, &Logger) -> Unit
 pub fn ValidationError::to_repr(Self) -> @debug.Repr
 pub fn ValidationError::to_string(Self) -> String

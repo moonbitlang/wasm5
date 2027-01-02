@@ -1,6 +1,7 @@
 // Value types
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum ValType {
   I32
   I64
@@ -22,7 +23,7 @@ pub(all) enum ValType {
   // Typed reference with explicit nullability: Ref(heap_type, nullable)
   // Used for (ref $t) when nullable=false, (ref null $t) when nullable=true
   Ref(RefType, Bool)
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for ValType with fn output(self, logger) {
@@ -32,6 +33,7 @@ pub impl Show for ValType with fn output(self, logger) {
 // Reference types (heap types)
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum RefType {
   Func // 0x70
   Extern // 0x6F
@@ -46,7 +48,7 @@ pub(all) enum RefType {
   NoExtern // 0x72 - bottom type for extern
   NoExn // 0x74 - bottom type for exn
   TypeIndex(Int32) // typed reference (ref null $t)
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for RefType with fn output(self, logger) {
@@ -124,55 +126,64 @@ pub fn ValType::to_non_nullable(self : ValType) -> ValType {
 // Function type (signature)
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct FuncType {
   params : Array[ValType]
   results : Array[ValType]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum StorageType {
   Val(ValType)
   I8
   I16
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct FieldType {
   storage : StorageType
   mutable : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct StructType {
   fields : Array[FieldType]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct ArrayType {
   element : FieldType
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum TypeDef {
   Func(FuncType)
   Struct(StructType)
   Array(ArrayType)
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct SubTypeDef {
   type_idx : UInt32
   supertypes : Array[UInt32]
   is_final : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct TypeGroup {
   subtypes : Array[SubTypeDef]
   explicit : Bool
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum SectionId {
   Type
   Import
@@ -187,31 +198,34 @@ pub(all) enum SectionId {
   DataCount
   Code
   Data
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum CustomPlacement {
   Start
   Before(SectionId)
   After(SectionId)
   End
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct CustomSection {
   name : Bytes
   data : Bytes
   placement : CustomPlacement
-} derive(Debug, Eq)
+}
 
 // Block type (can be empty, single value, or type index to function type)
 
 ///|
+#derive(Debug)
 pub(all) enum BlockType {
   Empty // no params, no results
   Value(ValType) // no params, single result
   TypeIndex(Int32) // index into types section (can have params and/or multiple results)
-} derive(Debug)
+}
 
 // Limits for tables and memories
 
@@ -328,6 +342,7 @@ pub(all) struct Data {
 // Instructions
 
 ///|
+#derive(Debug)
 pub(all) enum SimdImmediate {
   None
   MemArg(UInt32, UInt32, UInt32) // align, offset, memory index
@@ -335,28 +350,32 @@ pub(all) enum SimdImmediate {
   MemArgLane(UInt32, UInt32, UInt32, UInt32) // align, offset, memory index, lane
   Shuffle(Array[Byte]) // 16 bytes
   V128Const(Array[Byte]) // 16 bytes
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct SimdInstr {
   opcode : UInt32
   imm : SimdImmediate
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum AtomicImmediate {
   None
   MemArg(UInt32, UInt32, UInt32) // align, offset, memory index
   Fence(UInt32) // reserved byte (must be 0)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) struct AtomicInstr {
   opcode : UInt32
   imm : AtomicImmediate
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) enum Instr {
   // Control instructions
   Unreachable
@@ -629,7 +648,7 @@ pub(all) enum Instr {
   I64TruncSatF32U
   I64TruncSatF64S
   I64TruncSatF64U
-} derive(Debug)
+}
 
 ///|
 pub impl Show for Instr with fn output(self, logger) {
@@ -637,12 +656,13 @@ pub impl Show for Instr with fn output(self, logger) {
 }
 
 ///|
+#derive(Debug)
 pub(all) enum CatchClause {
   Catch(UInt32, UInt32) // tag index, label index
   CatchRef(UInt32, UInt32) // tag index, label index
   CatchAll(UInt32) // label index
   CatchAllRef(UInt32) // label index
-} derive(Debug)
+}
 
 // Expression (sequence of instructions)
 

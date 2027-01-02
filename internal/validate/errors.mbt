@@ -1,5 +1,6 @@
 ///|
 /// Validation error types
+#derive(Debug)
 pub(all) suberror ValidationError {
   TypeMismatch(String)
   InvalidFunctionIndex(Int32)
@@ -31,7 +32,7 @@ pub(all) suberror ValidationError {
   InvalidElemIndex(Int32) // Element segment index out of range
   UnknownDataSegment(Int32) // Data segment index out of range
   InvalidSubtype(String) // Subtype declaration error (e.g., extending final type)
-} derive(Debug)
+}
 
 ///|
 pub impl Show for ValidationError with fn output(self, logger) {

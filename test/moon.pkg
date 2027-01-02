@@ -1,8 +1,9 @@
 import {
   "moonbitlang/core/debug",
-  "moonbitlang/async/fs",
-  "moonbitlang/async/process",
-  "moonbitlang/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/test" @mbtest,
   "moonbitlang/core/string",

@@ -98,7 +98,7 @@ async fn run_wasm(
   func_name : String,
   arg_strings : Array[String],
 ) -> Unit {
-  let wasm_bytes = @fs.read_file(wasm_path).binary()
+  let wasm_bytes = @fs.read_binary(wasm_path)
   let module_ = @wasm5.parse(wasm_bytes)
   // Load and compile runtime
   let runtime = @wasm5.Instance::new(module_, @wasm5.Imports::spectest())

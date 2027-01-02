@@ -75,7 +75,7 @@ pub fn wasi_has_exited() -> Bool {
 ///|
 /// Add a preopened file to the WASI environment.
 /// Returns the WASI fd number (3+) or -1 on error.
-pub fn wasi_add_preopen_file(host_fd : Int32) -> Int32 {
+pub fn wasi_add_preopen_file(host_fd : @types.Fd) -> Int32 {
   c_wasi_add_preopen_file(host_fd)
 }
 
